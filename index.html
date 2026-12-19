@@ -28,7 +28,7 @@ input,select{width:100%;padding:11px;border:1px solid var(--ln);border-radius:10
 .Low{background:var(--ok)}.Medium{background:var(--mid)}.High{background:var(--bad)}
 button.m{margin-top:8px;width:100%;padding:11px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:.95rem;cursor:pointer}
 .note{font-size:.75rem;color:var(--mut);margin-top:10px;line-height:1.4}
-.det{display:none}.open .det{display:block}
+.btns{display:flex;gap:8px;margin-top:8px}.btns .m{margin-top:0;flex:1;text-align:center;text-decoration:none}.btns .ap{background:var(--ok)}a.m{display:block;padding:11px;border-radius:10px;color:#fff;font-size:.95rem}.det{display:none}.open .det{display:block}
 </style></head><body>
 <header><h1>🇦🇪 UAE Loan Compare</h1><p class="s">Compare personal loans &amp; small financing from UAE banks</p></header>
 <main>
@@ -52,19 +52,19 @@ button.m{margin-top:8px;width:100%;padding:11px;border:0;border-radius:10px;back
 <div class="row"><span>Total interest / profit</span><span id="int">–</span></div>
 <div class="row"><span>Share of your salary</span><span id="dbr">–</span></div>
 <div class="note">Uses the amount and tenor above. Tap “Use in calculator” on any bank to load its rate.</div></div>
-<p class="note">⚠️ Indicative figures only. Rates, fees and rules change often and banks do not publish approval odds. The rejection chance is a simple estimate from your inputs. Confirm everything on the bank's website before applying. Not financial advice.</p>
+<p class="note">⚠️ Indicative figures only. Rates, fees and rules change often and banks do not publish approval odds. The rejection chance is a simple estimate from your inputs. Confirm everything on the bank's website before applying. Not financial advice. “Apply” opens the bank's official website; we never handle your application or personal data.</p>
 </main>
 <script>
 // ===== EDIT THIS DATA when you verify bank websites =====
 const BANKS=[
-{n:"Emirates NBD",t:"Conventional",r:5.49,flat:true,sal:5000,sc:600,mult:20,ten:48,fee:"1% (max AED 1,000)",pay:"Monthly, first payment ~30 days after disbursal; auto-debit",ben:"Fast online approval, salary-transfer discounts",small:false},
-{n:"First Abu Dhabi Bank (FAB)",t:"Conventional",r:5.25,flat:true,sal:5000,sc:620,mult:20,ten:48,fee:"1% processing",pay:"Monthly, auto-debit from salary account",ben:"Large branch network, loyalty rewards",small:false},
-{n:"ADCB",t:"Conventional",r:5.75,flat:true,sal:5000,sc:620,mult:20,ten:48,fee:"1% processing",pay:"Monthly, ~30 days after disbursal",ben:"Instant loans for existing customers, Touchpoints rewards",small:false},
-{n:"Mashreq",t:"Conventional",r:5.99,flat:true,sal:5000,sc:600,mult:20,ten:48,fee:"1% processing",pay:"Monthly, auto-debit",ben:"Digital Neo app, quick cash options",small:true},
-{n:"Dubai Islamic Bank",t:"Islamic",r:5.49,flat:true,sal:5000,sc:600,mult:20,ten:48,fee:"1% admin fee",pay:"Monthly profit + principal instalments",ben:"Sharia-compliant, profit rate instead of interest",small:false},
-{n:"RAKBANK",t:"Conventional",r:6.49,flat:true,sal:3000,sc:580,mult:20,ten:48,fee:"1% processing",pay:"Monthly, ~30 days after disbursal",ben:"Lower salary threshold, flexible for SMEs and individuals",small:true},
-{n:"Ajman Bank",t:"Islamic",r:6.25,flat:true,sal:3000,sc:580,mult:15,ten:48,fee:"1% admin fee",pay:"Monthly instalments",ben:"Sharia-compliant, lower minimum salary",small:true},
-{n:"Commercial Bank of Dubai",t:"Conventional",r:6.0,flat:true,sal:5000,sc:620,mult:20,ten:48,fee:"1% processing",pay:"Monthly, auto-debit",ben:"Competitive offers for salary-transfer customers",small:false}
+{n:"Emirates NBD",url:"https://www.emiratesnbd.com",s:false,t:"Conventional",r:5.49,flat:true,sal:5000,sc:600,mult:20,ten:48,fee:"1% (max AED 1,000)",pay:"Monthly, first payment ~30 days after disbursal; auto-debit",ben:"Fast online approval, salary-transfer discounts",small:false},
+{n:"First Abu Dhabi Bank (FAB)",url:"https://www.bankfab.com",s:false,t:"Conventional",r:5.25,flat:true,sal:5000,sc:620,mult:20,ten:48,fee:"1% processing",pay:"Monthly, auto-debit from salary account",ben:"Large branch network, loyalty rewards",small:false},
+{n:"ADCB",url:"https://www.adcb.com",s:false,t:"Conventional",r:5.75,flat:true,sal:5000,sc:620,mult:20,ten:48,fee:"1% processing",pay:"Monthly, ~30 days after disbursal",ben:"Instant loans for existing customers, Touchpoints rewards",small:false},
+{n:"Mashreq",url:"https://www.mashreq.com",s:false,t:"Conventional",r:5.99,flat:true,sal:5000,sc:600,mult:20,ten:48,fee:"1% processing",pay:"Monthly, auto-debit",ben:"Digital Neo app, quick cash options",small:true},
+{n:"Dubai Islamic Bank",url:"https://www.dib.ae",s:false,t:"Islamic",r:5.49,flat:true,sal:5000,sc:600,mult:20,ten:48,fee:"1% admin fee",pay:"Monthly profit + principal instalments",ben:"Sharia-compliant, profit rate instead of interest",small:false},
+{n:"RAKBANK",url:"https://www.rakbank.ae",s:false,t:"Conventional",r:6.49,flat:true,sal:3000,sc:580,mult:20,ten:48,fee:"1% processing",pay:"Monthly, ~30 days after disbursal",ben:"Lower salary threshold, flexible for SMEs and individuals",small:true},
+{n:"Ajman Bank",url:"https://www.ajmanbank.ae",s:false,t:"Islamic",r:6.25,flat:true,sal:3000,sc:580,mult:15,ten:48,fee:"1% admin fee",pay:"Monthly instalments",ben:"Sharia-compliant, lower minimum salary",small:true},
+{n:"Commercial Bank of Dubai",url:"https://www.cbd.ae",s:false,t:"Conventional",r:6.0,flat:true,sal:5000,sc:620,mult:20,ten:48,fee:"1% processing",pay:"Monthly, auto-debit",ben:"Competitive offers for salary-transfer customers",small:false}
 ];
 const DOCS=["Emirates ID","Passport + residence visa","Latest salary certificate","3–6 months bank statements","Salary transfer letter (some banks)","Liability letter from employer (some banks)"];
 let filt="All";
@@ -84,11 +84,11 @@ function render(){
  const A=+$("amt").value,M=+$("ten").value;
  $("list").innerHTML=arr.map(({b,k},i)=>`<div class="card" id="c${i}">
  <div class="top"><b>${b.n}</b><span class="risk ${k.l}">${k.l} rejection risk</span></div>
- <div style="margin:6px 0"><span class="tag">${b.t}</span> ${b.small?'<span class="tag">Small loan option</span>':''}</div>
+ <div style="margin:6px 0"><span class="tag">${b.t}</span> ${b.small?'<span class="tag">Small loan option</span>':''} ${b.s?'<span class="tag">Sponsored</span>':''}</div>
  <div class="row"><span>${b.t=="Islamic"?"Profit rate":"Interest rate"}</span><span>from ${b.r}% ${b.flat?"flat":"reducing"} p.a.</span></div>
  <div class="row"><span>Monthly payment</span><span><b>AED ${f(emi(A,M,b.r,b.flat))}</b></span></div>
  <div class="row"><span>Min salary / credit score</span><span>AED ${f(b.sal)} / ${b.sc}+</span></div>
- <button class="m" onclick="this.closest('.card').classList.toggle('open')">Details</button>
+ <div class="btns"><button class="m" onclick="this.closest('.card').classList.toggle('open')">Details</button><a class="m ap" href="${b.url}" target="_blank" rel="noopener">Apply ↗</a></div>
  <div class="det">
  <div class="row"><span>Max loan</span><span>${b.mult}× salary</span></div>
  <div class="row"><span>Max tenor</span><span>${b.ten} months</span></div>
